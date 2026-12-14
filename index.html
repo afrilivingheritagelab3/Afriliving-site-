@@ -1146,7 +1146,7 @@ footer .brand .w1 { color: var(--hero-fg); }
     document.title = st.title + " | AfriLiving Heritage Lab";
   }
 
-  var VIEWS = ["home", "about", "programmes", "applications", "gallery", "articles", "stories", "ventures", "resources", "feedback", "contact", "support"];
+  (function () {
     var T = Date.UTC(2026, 11, 19, 21, 0, 0); // 20 Dec 2026, 00:00 in Kenya (UTC+3)
     var box = document.getElementById("soon"); if (!box) return;
     var d = document.getElementById("cd-d"), h = document.getElementById("cd-h"), m = document.getElementById("cd-m"), sec = document.getElementById("cd-s");
@@ -1168,7 +1168,7 @@ footer .brand .w1 { color: var(--hero-fg); }
     restart();
   })();
 
-  var VIEWS = ["home", "about", "programmes", "applications", "gallery", "articles", "ventures", "resources", "feedback", "contact", "support"];
+  var VIEWS = ["home", "about", "programmes", "applications", "gallery", "articles", "stories", "ventures", "resources", "feedback", "contact", "support"];
   function route() {
     var h = (location.hash || "").replace("#", "");
     var parts = h.split("/"); h = parts[0];
