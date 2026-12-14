@@ -308,13 +308,19 @@ footer .brand .w1 { color: var(--hero-fg); }
 .cd div { background: rgba(255,255,255,0.08); border: 1px solid var(--hero-line); border-radius: 8px; min-width: 84px; padding: 12px 10px; text-align: center; }
 .cd b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1.1; color: var(--ochre-bright); }
 .cd span { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hero-muted); }
-.soon-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-.soon-card { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--hero-line); background: #0f2038; }
-.soon-card img { width: 100%; height: 230px; object-fit: cover; display: block; filter: saturate(1.05); }
-.soon-card .tx { padding: 14px 16px 18px; }
-.soon-card .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre-bright); }
-.soon-card h3 { font-size: 1.15rem; margin-top: 4px; color: var(--hero-fg); }
-.soon-card p { color: var(--hero-muted); font-size: 0.95rem; margin-top: 6px; }
+.soon-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px; align-items: center; }
+.sl-stage { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid var(--hero-line); background: #0f2038; }
+.sl-stage .sl { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.8s ease; }
+.sl-stage .sl.on { opacity: 1; }
+.sl-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-stage figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 16px; background: linear-gradient(to top, rgba(10,20,36,0.92), rgba(10,20,36,0)); }
+.sl-stage .tag { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre-bright); }
+.sl-stage b { display: block; font-size: 1.2rem; margin-top: 4px; color: #fff; }
+.sl-dots { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.sl-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,0.3); cursor: pointer; }
+.sl-dots button.on { background: var(--ochre-bright); }
+@media (max-width: 520px) { .cd { gap: 8px; flex-wrap: nowrap; } .cd div { min-width: 0; flex: 1; padding: 10px 4px; } .cd b { font-size: 1.5rem; } }
+@media (max-width: 860px) { .soon-in { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 .soon .cta-row { margin-top: 24px; }
 @media (max-width: 860px) { .soon-grid { grid-template-columns: minmax(0, 1fr); } .soon-card img { height: 200px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -380,17 +386,18 @@ footer .brand .w1 { color: var(--hero-fg); }
   <h1 class="sr-only">AfriLiving Heritage Lab: keeping living traditions alive</h1>
 
   <section class="soon" id="soon" aria-label="Youth Voices stories coming soon">
-    <div class="wrap">
-      <p class="label">Coming 20 December</p>
-      <h2>Youth Voices Stories</h2>
-      <p class="sub">Young people across Kenya filmed the traditions they live. Food, festivals, weddings and more. Here is a first look. The full stories and reports arrive with Sauti Zetu.</p>
-      <div class="cd" id="soon-cd" role="timer" aria-live="off"><div><b id="cd-d">0</b><span>Days</span></div><div><b id="cd-h">0</b><span>Hours</span></div><div><b id="cd-m">0</b><span>Minutes</span></div><div><b id="cd-s">0</b><span>Seconds</span></div></div>
-      <div class="soon-grid">
-        <div class="soon-card"><img src="img/soon/lamu.jpg" alt="A racing dhow with supporters, Lamu" loading="lazy"><div class="tx"><span class="tag">Lamu</span><h3>Donkeys rule the streets. Dhows race the wind.</h3><p>Why does a whole island race the things it depends on?</p></div></div>
-        <div class="soon-card"><img src="img/soon/food.jpg" alt="A Swahili breakfast table with many dishes" loading="lazy"><div class="tx"><span class="tag">Swahili food</span><h3>One plate holds half of the Indian Ocean.</h3><p>Cardamom, cinnamon and cloves, and the trade winds that brought them.</p></div></div>
-        <div class="soon-card"><img src="img/soon/henna.jpg" alt="A traditional henna pattern on a hand" loading="lazy"><div class="tx"><span class="tag">Henna and weddings</span><h3>45 minutes to dry. A lifetime of stories.</h3><p>A Mombasa artist on what stickers are stealing.</p></div></div>
+    <div class="wrap soon-in">
+      <div class="soon-tx">
+        <p class="label">Coming 20 December</p>
+        <h2>Youth Voices Stories</h2>
+        <p class="sub">Young people across Kenya filmed the traditions they live: food, festivals, weddings and more. Here is a first look. The full stories and reports arrive with Sauti Zetu.</p>
+        <div class="cd" id="soon-cd" role="timer" aria-live="off"><div><b id="cd-d">0</b><span>Days</span></div><div><b id="cd-h">0</b><span>Hours</span></div><div><b id="cd-m">0</b><span>Minutes</span></div><div><b id="cd-s">0</b><span>Seconds</span></div></div>
+        <p class="sub" style="margin-top:14px">Does your community have a tradition nobody else does? <a href="#applications" style="color:var(--ochre-bright);font-weight:600">Tell us through Youth Voices</a>.</p>
       </div>
-      <p class="sub" style="margin-top:22px">Does your community have a tradition nobody else does? <a href="#applications" style="color:var(--ochre-bright);font-weight:600">Tell us through Youth Voices</a>.</p>
+      <div class="soon-show" id="soon-show" aria-roledescription="carousel" aria-label="Photos from the stories">
+        <div class="sl-stage"><figure class="sl on"><img src="img/soon/lamu.jpg" alt="A racing dhow with supporters, Lamu"><figcaption><span class="tag">Lamu</span><b>Donkeys rule the streets. Dhows race the wind.</b></figcaption></figure><figure class="sl"><img src="img/soon/food.jpg" alt="A Swahili breakfast table with many dishes" loading="lazy"><figcaption><span class="tag">Swahili food</span><b>One plate holds half of the Indian Ocean.</b></figcaption></figure><figure class="sl"><img src="img/soon/henna.jpg" alt="A traditional henna pattern on a hand" loading="lazy"><figcaption><span class="tag">Henna and weddings</span><b>45 minutes to dry. A lifetime of stories.</b></figcaption></figure><figure class="sl"><img src="img/soon/lamu2.jpg" alt="A dhow sailing at dusk, Lamu" loading="lazy"><figcaption><span class="tag">Lamu</span><b>Why does a whole island race what it depends on?</b></figcaption></figure><figure class="sl"><img src="img/soon/food2.jpg" alt="Mzinga wa nyuki, a Swahili sweet dipped in milk" loading="lazy"><figcaption><span class="tag">Swahili food</span><b>Cardamom, cinnamon and cloves, and the winds that brought them.</b></figcaption></figure><figure class="sl"><img src="img/soon/henna2.jpg" alt="A leaf and vine henna pattern drawn by hand" loading="lazy"><figcaption><span class="tag">Henna and weddings</span><b>A Mombasa artist on what stickers are stealing.</b></figcaption></figure></div>
+        <div class="sl-dots"><button type="button" data-i="0" aria-label="Show photo 1" class="on"></button><button type="button" data-i="1" aria-label="Show photo 2"></button><button type="button" data-i="2" aria-label="Show photo 3"></button><button type="button" data-i="3" aria-label="Show photo 4"></button><button type="button" data-i="4" aria-label="Show photo 5"></button><button type="button" data-i="5" aria-label="Show photo 6"></button></div>
+      </div>
     </div>
   </section>
 
@@ -1064,7 +1071,7 @@ footer .brand .w1 { color: var(--hero-fg); }
       var view = document.getElementById("v-" + h);
       if (!view || h === "gallery") { box.hidden = true; return; }
       var after = null;
-      if (h === "home") { view.insertBefore(box, view.firstChild); box.classList.add("big"); box.classList.remove("compact"); box.hidden = false; return; }
+      if (h === "home") { var sn = document.getElementById("soon"); if (sn && sn.parentNode === view) { view.insertBefore(box, sn.nextSibling); } else { view.insertBefore(box, view.firstChild); } box.classList.add("big"); box.classList.remove("compact"); box.hidden = false; return; }
       box.classList.remove("big");
       { var ph = view.querySelector(".pagehead"); after = ph && ph.nextElementSibling && ph.nextElementSibling.classList.contains("band") ? ph.nextElementSibling : ph; }
       if (!after) { box.hidden = true; return; }
@@ -1086,6 +1093,15 @@ footer .brand .w1 { color: var(--hero-fg); }
       return true;
     }
     if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
+  })();
+
+  (function () {
+    var box = document.getElementById("soon-show"); if (!box) return;
+    var sl = box.querySelectorAll(".sl"), dots = box.querySelectorAll(".sl-dots button"), cur = 0, timer = null;
+    function show(i) { cur = (i + sl.length) % sl.length; sl.forEach(function (x, j) { x.classList.toggle("on", j === cur); }); dots.forEach(function (x, j) { x.classList.toggle("on", j === cur); }); }
+    dots.forEach(function (d) { d.addEventListener("click", function () { show(+d.getAttribute("data-i")); restart(); }); });
+    function restart() { clearInterval(timer); if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(function () { show(cur + 1); }, 3500); }
+    restart();
   })();
 
   var VIEWS = ["home", "about", "programmes", "applications", "gallery", "articles", "ventures", "resources", "feedback", "contact", "support"];
