@@ -313,12 +313,22 @@ footer .brand .w1 { color: var(--hero-fg); }
 .story figure { margin: 1.4em 0; }
 .story .figrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1.4em 0; }
 .story .figrow figure { margin: 0; }
+.story .figrow { align-items: start; }
+.story .figrow img { max-height: 440px; object-fit: cover; }
 .story img { width: 100%; height: auto; border-radius: 8px; display: block; }
 .story figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 .story dl.gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
 .story dl.gloss dt { font-weight: 700; }
 .story .sources { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 2em; padding-top: 1em; }
 .story .back { display: inline-block; margin-bottom: 1.2em; font-weight: 600; }
+.story .tblwrap { overflow-x: auto; margin: 1.2em 0; }
+.story table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.story td, .story th { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+.story th { background: var(--surface); }
+.story ul, .story ol { margin: 0 0 1em; padding-left: 1.3em; }
+.story li { margin-bottom: 0.4em; }
+.story .lede p { margin: 0 0 0.8em; }
+.cover-word { height: 180px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #C86D2A, #9B3D2B); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; text-align: center; padding: 10px; }
 .story-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
 @media (max-width: 560px) { .story .stats { grid-template-columns: minmax(0, 1fr); } .story .figrow { grid-template-columns: minmax(0, 1fr); } }
 /* Stories coming soon */
@@ -987,6 +997,7 @@ footer .brand .w1 { color: var(--hero-fg); }
 </footer>
 
 <script src="stories.js"></script>
+<script src="stories-reports.js"></script>
 <script>
   // ---- Edit these as the Lab moves forward ----
   // Paste real links between the quotes. Empty links leave the button in its "coming soon" state.
@@ -1134,7 +1145,7 @@ footer .brand .w1 { color: var(--hero-fg); }
     if (!list.length) return;
     document.getElementById("nav-stories").hidden = false;
     document.getElementById("stories-list").innerHTML = list.map(function (x) {
-      return '<a class="card story-card" href="#stories/' + esc(x.slug) + '"><img src="' + esc(x.cover) + '" alt="' + esc(x.coverAlt || "") + '"><span class="meta">' + esc(x.kicker) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.dek) + '</p><span class="go">Read the story &rarr;</span></a>';
+      return '<a class="card story-card" href="#stories/' + esc(x.slug) + '">' + (x.cover ? '<img src="' + esc(x.cover) + '" alt="' + esc(x.coverAlt || "") + '">' : '<div class="cover-word">' + esc(x.coverWord || x.kicker) + '</div>') + '<span class="meta">' + esc(x.kicker) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.dek) + '</p><span class="go">Read the story &rarr;</span></a>';
     }).join("");
   })();
   function showStory(slug) {
@@ -1142,7 +1153,7 @@ footer .brand .w1 { color: var(--hero-fg); }
     var st = (window.STORIES || []).filter(function (x) { return x.live && x.slug === slug; })[0];
     if (!st) { list.hidden = false; rd.hidden = true; document.title = "AfriLiving Heritage Lab"; return; }
     list.hidden = true; rd.hidden = false;
-    rd.innerHTML = '<a class="back" href="#stories">&larr; All stories</a><p class="label">' + esc(st.kicker) + '</p><h2 style="margin-top:0;font-size:clamp(1.9rem,5vw,2.8rem)">' + esc(st.title) + '</h2><p class="lede" style="font-style:italic">' + esc(st.dek) + '</p>' + st.html;
+    rd.innerHTML = '<a class="back" href="#stories">&larr; All stories</a><p class="label">' + esc(st.kicker) + '</p><h2 style="margin-top:0;font-size:clamp(1.9rem,5vw,2.8rem)">' + esc(st.title) + '</h2>' + (/^\s*<(div|p) class="lede"/.test(st.html) ? '' : '<p class="lede" style="font-style:italic">' + esc(st.dek) + '</p>') + st.html;
     document.title = st.title + " | AfriLiving Heritage Lab";
   }
 
