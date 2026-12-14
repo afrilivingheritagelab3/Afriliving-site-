@@ -298,6 +298,29 @@ footer .brand .w1 { color: var(--hero-fg); }
   .brand .w1 { font-size: 1.1rem; }
   .brand .w2 { letter-spacing: 0.22em; }
 }
+
+/* Youth Voices stories */
+.story { max-width: 70ch; margin-inline: auto; font-size: 1.08rem; line-height: 1.7; }
+.story h2 { font-size: 1.5rem; margin: 2em 0 0.5em; }
+.story h3 { font-size: 1.15rem; margin: 1.6em 0 0.4em; }
+.story p { margin: 0 0 1em; }
+.story .lede { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; border-left: 4px solid var(--ochre); padding-left: 16px; margin: 1.2em 0; }
+.story .pull { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; color: var(--accent); border-left: 4px solid var(--ochre); padding-left: 16px; margin: 1.4em 0; }
+.story .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1.6em 0; }
+.story .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; text-align: center; }
+.story .stats b { display: block; font-size: 1.8rem; font-family: var(--font-display); color: var(--accent); }
+.story .stats span { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.story figure { margin: 1.4em 0; }
+.story .figrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1.4em 0; }
+.story .figrow figure { margin: 0; }
+.story img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.story figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.story dl.gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.story dl.gloss dt { font-weight: 700; }
+.story .sources { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 2em; padding-top: 1em; }
+.story .back { display: inline-block; margin-bottom: 1.2em; font-weight: 600; }
+.story-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
+@media (max-width: 560px) { .story .stats { grid-template-columns: minmax(0, 1fr); } .story .figrow { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -337,6 +360,7 @@ footer .brand .w1 { color: var(--hero-fg); }
         <li><a href="#applications">Applications</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#articles">Articles</a></li>
+        <li id="nav-stories" hidden><a href="#stories">Stories</a></li>
         <li><a href="#ventures">Ventures</a></li>
         <li><a href="#resources">Resources</a></li>
         <li><a href="#feedback">Feedback</a></li>
@@ -726,6 +750,22 @@ footer .brand .w1 { color: var(--hero-fg); }
   </section>
 </div>
 
+<!-- STORIES -->
+<div class="view" id="v-stories" hidden>
+  <div class="pagehead"><div class="wrap">
+    <p class="label">Youth Voices Stories</p>
+    <h1 id="stories-title">Stories from Youth Voices</h1>
+    <p id="stories-dek">Young people documenting the traditions they live. Every story is shared with the consent of the people in it.</p>
+  </div></div>
+  <div class="band" aria-hidden="true"></div>
+  <section>
+    <div class="wrap">
+      <div class="cols2" id="stories-list" style="margin-top:0"></div>
+      <article class="story" id="story-reader" hidden></article>
+    </div>
+  </section>
+</div>
+
 <!-- FEEDBACK -->
 <div class="view" id="v-feedback" hidden>
   <div class="pagehead"><div class="wrap">
@@ -901,6 +941,7 @@ footer .brand .w1 { color: var(--hero-fg); }
   <div class="wrap fcopy"><span>© 2026 AfriLiving Heritage Lab</span></div>
 </footer>
 
+<script src="stories.js"></script>
 <script>
   // ---- Edit these as the Lab moves forward ----
   // Paste real links between the quotes. Empty links leave the button in its "coming soon" state.
@@ -918,6 +959,8 @@ footer .brand .w1 { color: var(--hero-fg); }
     { src: "img/launch-09.jpg", caption: "The Lab's story and logo on screen at the launch." },
     { src: "img/launch-10.jpg", caption: "A guest speaker addresses the launch." }
   ];
+  // Photos from published stories (set live: true in stories.js)
+  if (window.STORY_GALLERY) { STORY_GALLERY.forEach(function (g) { if (g.live) GALLERY.push({ src: g.src, caption: g.caption }); }); }
   // Articles. Add { title, source, date, summary, url } for each one.
   var ARTICLES = [
     { title: "Kenya is recording its heritage. Is anyone passing it on?", source: "LinkedIn", date: "November 2026", summary: "Our blog on digital heritage work in Kenya, and the gap between recording heritage and passing it on.", url: "https://www.linkedin.com/pulse/kenya-recording-its-heritage-anyone-passing-diminah-asila--reckf" }
@@ -1028,7 +1071,7 @@ footer .brand .w1 { color: var(--hero-fg); }
     stage.addEventListener("touchend", function (e) { if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); } x0 = null; setTimeout(function () { paused = false; }, 5000); }, { passive: true });
     window.placeLiveShow = function (h) {
       var view = document.getElementById("v-" + h);
-      if (!view || h === "gallery") { box.hidden = true; return; }
+      if (!view || h === "gallery" || h === "stories") { box.hidden = true; return; }
       var after = null;
       if (h === "home") { view.insertBefore(box, view.firstChild); box.classList.add("big"); box.classList.remove("compact"); box.hidden = false; return; }
       box.classList.remove("big");
@@ -1041,10 +1084,29 @@ footer .brand .w1 { color: var(--hero-fg); }
     start();
   })();
 
-  var VIEWS = ["home", "about", "programmes", "applications", "gallery", "articles", "ventures", "resources", "feedback", "contact", "support"];
+  (function () {
+    var list = (window.STORIES || []).filter(function (x) { return x.live; });
+    if (!list.length) return;
+    document.getElementById("nav-stories").hidden = false;
+    document.getElementById("stories-list").innerHTML = list.map(function (x) {
+      return '<a class="card story-card" href="#stories/' + esc(x.slug) + '"><img src="' + esc(x.cover) + '" alt="' + esc(x.coverAlt || "") + '"><span class="meta">' + esc(x.kicker) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.dek) + '</p><span class="go">Read the story &rarr;</span></a>';
+    }).join("");
+  })();
+  function showStory(slug) {
+    var list = document.getElementById("stories-list"), rd = document.getElementById("story-reader");
+    var st = (window.STORIES || []).filter(function (x) { return x.live && x.slug === slug; })[0];
+    if (!st) { list.hidden = false; rd.hidden = true; document.title = "AfriLiving Heritage Lab"; return; }
+    list.hidden = true; rd.hidden = false;
+    rd.innerHTML = '<a class="back" href="#stories">&larr; All stories</a><p class="label">' + esc(st.kicker) + '</p><h2 style="margin-top:0;font-size:clamp(1.9rem,5vw,2.8rem)">' + esc(st.title) + '</h2><p class="lede" style="font-style:italic">' + esc(st.dek) + '</p>' + st.html;
+    document.title = st.title + " | AfriLiving Heritage Lab";
+  }
+
+  var VIEWS = ["home", "about", "programmes", "applications", "gallery", "articles", "stories", "ventures", "resources", "feedback", "contact", "support"];
   function route() {
     var h = (location.hash || "").replace("#", "");
+    var parts = h.split("/"); h = parts[0];
     if (VIEWS.indexOf(h) === -1) h = "home";
+    if (h === "stories") showStory(parts[1]);
     VIEWS.forEach(function (v) { document.getElementById("v-" + v).hidden = (v !== h); });
     document.querySelectorAll(".menu a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
