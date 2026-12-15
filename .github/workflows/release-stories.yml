@@ -1,0 +1,24 @@
+# Publishes the Youth Voices stories: merges youth-voices-stories into main.
+# Runs once, 19 Dec 2026 at 12:00 UTC (15:00 Kenya time). The stories themselves
+# stay hidden on the site until 00:00 Kenya time on 20 Dec (set in index.html).
+name: Release Youth Voices stories
+on:
+  schedule:
+    - cron: "0 12 19 12 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge stories branch into main
+        run: |
+          git config user.name "AfriLiving Heritage Lab bot"
+          git config user.email "afrilivingheritagelab3@gmail.com"
+          git merge --no-edit origin/youth-voices-stories
+          git push origin main
