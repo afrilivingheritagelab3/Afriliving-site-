@@ -999,6 +999,10 @@ footer .brand .w1 { color: var(--hero-fg); }
 <script src="stories.js"></script>
 <script src="stories-reports.js"></script>
 <script>
+// Stories go public automatically at 00:00 Kenya time, 20 Dec 2026 (19 Dec 21:00 UTC).
+(function(){ if (Date.now() >= Date.UTC(2026, 11, 19, 21, 0, 0)) { (window.STORIES||[]).forEach(function(x){ x.live = true; }); (window.STORY_GALLERY||[]).forEach(function(g){ g.live = true; }); } })();
+</script>
+<script>
   // ---- Edit these as the Lab moves forward ----
   // Paste real links between the quotes. Empty links leave the button in its "coming soon" state.
   var LINKS = { member: "https://tally.so/r/2jaZJD", volunteer: "https://tally.so/r/7XLeV0", contact: "https://tally.so/r/bZjD81", feedback: "https://tally.so/r/EqdORL", symposium: "https://tally.so/r/bZjPZg", questions: "https://tally.so/r/7XLe1R" };
