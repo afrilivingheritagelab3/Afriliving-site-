@@ -193,6 +193,28 @@ a.card .go { font-weight: 600; color: var(--accent); }
 .count .when { margin-top: 4px; color: var(--hero-muted); font-size: 0.95rem; }
 .count .band { height: 30px; }
 
+/* Mission and vision, large and animated */
+.mvpop { padding: clamp(36px, 7vw, 72px) 0; }
+.mvpop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.mvcard { position: relative; overflow: hidden; border-radius: 22px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-shadow: 0 18px 40px rgba(10, 20, 40, 0.14); transition: transform .35s ease, box-shadow .35s ease; }
+.mvcard:hover { transform: translateY(-6px); box-shadow: 0 26px 54px rgba(10, 20, 40, 0.22); }
+.mvcard.mission { background: var(--hero-bg); color: var(--hero-fg); }
+.mvcard.vision { background: var(--ochre); color: var(--ochre-ink); }
+.mvnum { position: absolute; right: 18px; top: -14px; font-family: var(--font-display); font-weight: 800; font-size: clamp(6rem, 14vw, 10rem); line-height: 1; opacity: .12; pointer-events: none; }
+.mvlabel { font-family: var(--font-display); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; margin: 0; }
+.mvcard.mission .mvlabel { color: var(--ochre-bright); }
+.mvlabel::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin-top: 10px; background: currentColor; }
+.mvtext { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.38; }
+.mvtext mark { background: none; color: inherit; font-weight: 800; box-shadow: inset 0 -0.42em 0 rgba(230, 169, 58, .55); }
+.mvcard.vision .mvtext mark { box-shadow: inset 0 -0.42em 0 rgba(255, 255, 255, .55); }
+.mvgo { margin-top: auto; font-family: var(--font-display); font-weight: 700; color: inherit; text-decoration: none; border-bottom: 2px solid currentColor; align-self: flex-start; padding-bottom: 2px; }
+.mvgo span { display: inline-block; transition: transform .25s ease; }
+.mvgo:hover span { transform: translateX(6px); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.vision { transition-delay: .15s; }
+@media (max-width: 820px) { .mvpop-grid { grid-template-columns: minmax(0, 1fr); } .mvcard { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .mvcard { transition: none; } .mvcard:hover { transform: none; } }
 .mv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); }
 .mv > div { padding: 32px 32px 32px 0; }
 .mv > div + div { padding: 32px 0 32px 32px; border-left: 1px solid var(--line); }
@@ -406,19 +428,22 @@ footer .brand .w1 { color: var(--hero-fg); }
     </div>
   </section>
 
-  <section class="blk center">
-    <div class="wrap narrow">
-      <p class="label">Our mission</p>
-      <p class="stmt" id="mission">To bridge the gap between aging elders holding indigenous wisdom and tech-savvy youth by facilitating ethical, community-governed fieldwork, measuring real knowledge transfer, and deploying digital tools to keep African intangible cultural heritage vibrant and alive.</p>
-      <div class="cta-row center-row"><a class="btn btn-solid" href="#programmes">Our programmes</a></div>
-    </div>
-  </section>
-
-  <section class="blk center alt">
-    <div class="wrap narrow">
-      <p class="label">Our vision</p>
-      <p class="stmt" id="vision">To be Africa's leading youth-driven movement for living heritage preservation, transforming cultural conservation from passive digital archiving into active, intergenerational knowledge transmission that empowers future generations.</p>
-      <div class="cta-row center-row"><a class="btn btn-solid" href="#contact">Contact us</a></div>
+  <section class="mvpop" aria-label="Our mission and vision">
+    <div class="wrap">
+      <div class="mvpop-grid">
+        <article class="mvcard mission reveal">
+          <span class="mvnum" aria-hidden="true">01</span>
+          <p class="mvlabel">Our mission</p>
+          <p class="mvtext" id="mission">To bridge the gap between aging elders holding indigenous wisdom and tech-savvy youth by facilitating ethical, community-governed fieldwork, measuring real knowledge transfer, and deploying digital tools to <mark>keep African intangible cultural heritage vibrant and alive.</mark></p>
+          <a class="mvgo" href="#programmes">Our programmes <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="mvcard vision reveal">
+          <span class="mvnum" aria-hidden="true">02</span>
+          <p class="mvlabel">Our vision</p>
+          <p class="mvtext" id="vision">To be Africa's leading youth-driven movement for living heritage preservation, transforming cultural conservation from passive digital archiving into <mark>active, intergenerational knowledge transmission</mark> that empowers future generations.</p>
+          <a class="mvgo" href="#contact">Contact us <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1132,5 +1157,12 @@ footer .brand .w1 { color: var(--hero-fg); }
   route();
 </script>
 
+
+<script>
+// Fade the mission and vision cards in as they scroll into view.
+(function(){ var els=document.querySelectorAll('.reveal'); if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.25});
+  els.forEach(function(e){ io.observe(e); }); })();
+</script>
 </body>
 </html>
