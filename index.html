@@ -210,13 +210,13 @@ a.card .go { font-weight: 600; color: var(--accent); }
 .mvgo { margin-top: auto; font-family: var(--font-display); font-weight: 700; color: inherit; text-decoration: none; border-bottom: 2px solid currentColor; align-self: flex-start; padding-bottom: 2px; }
 .mvgo span { display: inline-block; transition: transform .25s ease; }
 .mvgo:hover span { transform: translateX(6px); }
-.reveal { opacity: 0; transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+.reveal { opacity: 0; transition: opacity 1.8s ease, transform 2.4s cubic-bezier(.16,.8,.24,1); }
 .reveal.mission { transform: translateX(-90px); }
-.reveal.vision { transform: translateX(90px); transition-delay: .15s; }
+.reveal.vision { transform: translateX(90px); transition-delay: .35s; }
 .reveal.in { opacity: 1; transform: none; }
-.mvcard::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 50%, transparent 70%); transform: translateX(-120%); animation: mvsheen 6s ease-in-out infinite; pointer-events: none; }
+.mvcard::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 50%, transparent 70%); transform: translateX(-120%); animation: mvsheen 11s ease-in-out infinite; pointer-events: none; }
 .mvcard.vision::before { animation-delay: 1.5s; }
-.mvnum { animation: mvfloat 7s ease-in-out infinite; }
+.mvnum { animation: mvfloat 14s ease-in-out infinite; }
 .mvcard.vision .mvnum { animation-delay: 1.2s; }
 @keyframes mvsheen { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 @keyframes mvfloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(14px) rotate(-3deg); } }
