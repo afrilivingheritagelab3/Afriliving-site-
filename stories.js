@@ -12,6 +12,7 @@ window.STORIES = [
     html: `
 <p class="lede">Sit still. Don’t touch it. Wait. For 45 minutes a girl’s hand dries in her lap, and her grandmother starts to talk.</p>
 <p>That is how Mombasa passed on its stories. Then someone invented the sticker. Meet the young artist who is fighting to keep the waiting alive, and watch what happens when her cousin’s wedding hall fills with two kinds of dance at once.</p>
+<div style="position:relative;padding-bottom:56.25%;height:0;margin:1.5rem 0;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/5oiuFefLD8k" title="Henna and the Swahili wedding" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <div class="stats"><div><b>45 min</b><span>for henna to dry. Time for stories</span></div><div><b>17</b><span>countries on UNESCO’s henna list</span></div><div><b>2</b><span>dance styles, one wedding hall</span></div></div>
 <div class="figrow"><figure><img src="img/stories/henna-p1.jpg" alt="Henna tools laid out before the artist begins" loading="lazy"><figcaption>The tools laid out before the artist begins.</figcaption></figure><figure><img src="img/stories/henna-p5.jpg" alt="Mixing the henna paste" loading="lazy"><figcaption>Mixing the paste.</figcaption></figure></div>
 <h2>The Night Before</h2>
