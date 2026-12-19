@@ -59,8 +59,23 @@ window.STORIES = [
 
 // Photos that join the Gallery when live: true. Only add photos of people who have given consent.
 window.STORY_GALLERY = [
-  { live: false, src: "img/stories/henna-wp.jpg", caption: "The traditional Mombasa wedding henna pattern, shared by Maisam Masoud." },
-  { live: false, src: "img/stories/henna-p4.jpg", caption: "A leaf and vine henna pattern, drawn by hand." },
-  { live: false, src: "img/stories/henna-p5.jpg", caption: "Mixing henna paste, Mombasa." },
-  { live: false, src: "img/stories/henna-dn1.jpg", caption: "Khaleeji-style hair dancing at a Mombasa wedding." }
+  { live: false, src: "img/gallery/henna-wp.jpg", caption: "The traditional Mombasa wedding henna pattern, shared by Maisam Masoud." },
+  { live: false, src: "img/gallery/henna-p4.jpg", caption: "A leaf and vine henna pattern, drawn by hand." },
+  { live: false, src: "img/gallery/henna-p5.jpg", caption: "Mixing henna paste, Mombasa." },
+  { live: false, src: "img/gallery/henna-dn1.jpg", caption: "Khaleeji-style hair dancing at a Mombasa wedding." },
+  { live: false, src: "img/gallery/food-1.jpg", caption: "A table of Swahili dishes, shared for Youth Voices." },
+  { live: false, src: "img/gallery/food-2.jpg", caption: "A plate of Swahili snacks, shared for Youth Voices." },
+  { live: false, src: "img/gallery/food-3.jpg", caption: "Beans in coconut with chapati." },
+  { live: false, src: "img/gallery/food-4.jpg", caption: "Chapati cooking on the stove." },
+  { live: false, src: "img/gallery/food-6.jpg", caption: "Sugar-coated snacks, shared for Youth Voices." },
+  { live: false, src: "img/gallery/food-9.jpg", caption: "A Swahili plate, shared for Youth Voices." },
+  { live: false, src: "img/gallery/food-12.jpg", caption: "Rice and curry, shared for Youth Voices." },
+  { live: false, src: "img/gallery/food-13.jpg", caption: "Food being prepared for Youth Voices." },
+  { live: false, src: "img/gallery/games-1.jpg", caption: "A bao board: seeds, pits and a lot of patience." },
+  { live: false, src: "img/gallery/games-2.jpg", caption: "A draughts board, played at the coast." },
+  { live: false, src: "img/gallery/lamu-1.jpg", caption: "Dhows gathered at the Lamu Cultural Festival." },
+  { live: false, src: "img/gallery/lamu-2.jpg", caption: "A dhow race at the Lamu Cultural Festival." },
+  { live: false, src: "img/gallery/lamu-3.jpg", caption: "Sails on the water, Lamu." },
+  { live: false, src: "img/gallery/lamu-6.jpg", caption: "A dhow under sail, Lamu." },
+  { live: false, src: "img/gallery/lamu-7.jpg", caption: "A dhow at the Lamu Cultural Festival." }
 ];
